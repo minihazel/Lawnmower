@@ -52,16 +52,13 @@ namespace hazelify.Lawnmower.Scripts
 
         private void HandleSettingChanged(object a, EventArgs b)
         {
-            if (Plugin.useHotkeys.Value)
+            if (Plugin.lawn_masterSwitch.Value)
             {
-                if (Plugin.lawn_masterSwitch.Value)
-                {
-                    deleteObjects();
-                }
-                else
-                {
-                    restoreObjects();
-                }
+                deleteObjects();
+            }
+            else
+            {
+                restoreObjects();
             }
         }
 

@@ -54,29 +54,27 @@ namespace hazelify.Lawnmower
 
         private void Update()
         {
-            if (Plugin.useHotkeys.Value)
+            if (!Plugin.useHotkeys.Value) return;
+
+            if (Plugin.hotkey_lawnMasterSwitch.Value.IsDown())
             {
-                if (Plugin.hotkey_lawnMasterSwitch.Value.IsDown())
-                {
-                    Plugin.lawn_masterSwitch.Value = !Plugin.lawn_masterSwitch.Value;
-                }
+                Plugin.lawn_masterSwitch.Value = !Plugin.lawn_masterSwitch.Value;
+            }
 
-                if (Plugin.hotkey_hedgeMasterSwitch.Value.IsDown())
-                {
-                    if (Plugin.trees_masterSwitch.Value) return;
-                    Plugin.hedge_masterSwitch.Value = !Plugin.hedge_masterSwitch.Value;
-                }
+            if (Plugin.hotkey_hedgeMasterSwitch.Value.IsDown())
+            {
+                if (Plugin.trees_masterSwitch.Value) return;
+                Plugin.hedge_masterSwitch.Value = !Plugin.hedge_masterSwitch.Value;
+            }
 
-                if (Plugin.hotkey_treesMasterSwitch.Value.IsDown())
-                {
-                    Plugin.trees_masterSwitch.Value = !Plugin.trees_masterSwitch.Value;
-                }
+            if (Plugin.hotkey_treesMasterSwitch.Value.IsDown())
+            {
+                Plugin.trees_masterSwitch.Value = !Plugin.trees_masterSwitch.Value;
             }
         }
 
         private void InitConfiguration()
         {
-
             // toggles
             lawn_masterSwitch = Config.Bind(
                 masterSwitchCategory, "Lawnmower",
